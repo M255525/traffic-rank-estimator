@@ -97,3 +97,6 @@ CDN `cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js`。`#ex
 ## 部署
 
 已推公開 GitHub repo `M255525/traffic-rank-estimator`，用 `.github/workflows/deploy-pages.yml`（比照 `text-organizer-studio` 逐字複製）以 Actions workflow 部署 GitHub Pages（非 legacy branch-source，`gh api repos/M255525/traffic-rank-estimator/pages -f build_type=workflow` 開啟），2026-09-08 已上線：<https://m255525.github.io/traffic-rank-estimator/>（已用 Playwright 對正式網址驗證頁面正常渲染、manifest/service-worker 可正常抓取）。
+
+## AI 備援
+**AI 備援共用檔 `ai-backup.js`**（2026-12-30 加，正本在 `小工具/tool-scaffold/template/`，改正本後跑 `node ai-backup-sync.mjs --write`，不要直接改這份）：攔截送往 6 家 AI 官方網址的請求——停用的舊模型名稱自動換新、額度用完／忙碌／下架時換同一家其他模型（Gemini 都有免費額度的全試，其他家只往更便宜的換）、失敗時丟出中文原因與處理方法；要在其他程式之前載入。
